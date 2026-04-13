@@ -1,0 +1,45 @@
+﻿@model ABCRetail.Models.CustomerProfile
+@{
+    ViewData["Title"] = "Add Customer";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="d-flex align-items-center mb-4">
+    <a href="/Table/Customers" class="btn btn-sm btn-outline-secondary me-3"><i class="bi bi-arrow-left"></i></a>
+    <h4 class="fw-bold mb-0">Add Customer Profile</h4>
+</div>
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white"><i class="bi bi-person-plus me-2"></i>New Customer</div>
+            <div class="card-body">
+                <form asp-action="AddCustomer" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Full Name</label>
+                        <input asp-for="FullName" class="form-control" placeholder="e.g. Thabo Nkosi" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Email Address</label>
+                        <input asp-for="Email" type="email" class="form-control" placeholder="thabo@example.com" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Phone Number</label>
+                        <input asp-for="Phone" class="form-control" placeholder="+27 82 000 0000" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Address</label>
+                        <input asp-for="Address" class="form-control" placeholder="123 Main Street, Johannesburg" />
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Membership Tier</label>
+                        <select asp-for="MembershipTier" class="form-select">
+                            <option value="Standard">Standard</option>
+                            <option value="Gold">Gold</option>
+                            <option value="Premium">Premium</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100"><i class="bi bi-cloud-upload me-2"></i>Save to Azure Tables</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

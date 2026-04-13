@@ -1,0 +1,50 @@
+﻿@model ABCRetail.Models.OrderMessage
+@{
+    ViewData["Title"] = "Queue New Order";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="d-flex align-items-center mb-4">
+    <a href="/Queue" class="btn btn-sm btn-outline-secondary me-3"><i class="bi bi-arrow-left"></i></a>
+    <h4 class="fw-bold mb-0">Queue New Order</h4>
+</div>
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-warning text-dark"><i class="bi bi-send me-2"></i>New Order Message</div>
+            <div class="card-body">
+                <form asp-action="SendMessage" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Order ID</label>
+                        <input asp-for="OrderId" class="form-control" readonly />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Customer Name</label>
+                        <input asp-for="CustomerName" class="form-control" placeholder="e.g. Sipho Dlamini" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Product Name</label>
+                        <input asp-for="ProductName" class="form-control" placeholder="e.g. Wireless Headphones" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Quantity</label>
+                        <input asp-for="Quantity" type="number" class="form-control" placeholder="1" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Image Name</label>
+                        <input asp-for="ImageName" class="form-control" placeholder="headphones.jpg" />
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Status</label>
+                        <select asp-for="Status" class="form-select">
+                            <option value="Processing order">Processing order</option>
+                            <option value="Payment confirmed">Payment confirmed</option>
+                            <option value="Dispatched">Dispatched</option>
+                            <option value="Inventory update">Inventory update</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-warning text-dark w-100"><i class="bi bi-send me-2"></i>Send to Queue</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

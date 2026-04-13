@@ -1,0 +1,44 @@
+﻿@model List<ABCRetail.Models.ProductInfo>
+@{
+    ViewData["Title"] = "Product Information";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="fw-bold mb-1"><i class="bi bi-box-seam text-primary me-2"></i>Product Information</h4>
+        <p class="text-muted mb-0">Azure Table Storage — ProductInfo table</p>
+    </div>
+    <a href="/Table/AddProduct" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i> Add Product</a>
+</div>
+<div class="card">
+    <div class="card-body p-0">
+        @if (Model.Count == 0)
+        {
+            <div class="text-center py-5 text-muted">
+                <i class="bi bi-box-seam fs-1 mb-2 d-block"></i>No products yet.
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead><tr><th>Product Name</th><th>Category</th><th>Price (R)</th><th>Stock</th><th>Description</th><th>Added</th></tr></thead>
+                    <tbody>
+                        @foreach (var p in Model)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@p.ProductName</td>
+                                <td><span class="badge bg-light text-dark border">@p.Category</span></td>
+                                <td>R @p.Price.ToString("N2")</td>
+                                <td><span class="@(p.StockQuantity < 10 ? "text-danger fw-bold" : "text-success")">@p.StockQuantity units</span></td>
+                                <td class="text-muted small">@p.Description</td>
+                                <td class="text-muted small">@p.Timestamp?.ToString("dd MMM yyyy")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+    <div class="card-footer text-muted small">Total records: @Model.Count</div>
+</div>

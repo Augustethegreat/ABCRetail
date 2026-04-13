@@ -1,0 +1,65 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h4 class="fw-bold mb-1">Azure Storage Dashboard</h4>
+<p class="text-muted mb-4">ABC Retail Order Processing System</p>
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="rounded-circle p-2 bg-primary bg-opacity-10 me-3">
+                        <i class="bi bi-table text-primary fs-5"></i>
+                    </div>
+                    <span class="fw-semibold">Azure Tables</span>
+                </div>
+                <p class="text-muted small mb-3">Stores customer profiles and product information.</p>
+                <a href="/Table/Customers" class="btn btn-sm btn-outline-primary me-1">Customers</a>
+                <a href="/Table/Products" class="btn btn-sm btn-outline-primary">Products</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="rounded-circle p-2 bg-success bg-opacity-10 me-3">
+                        <i class="bi bi-cloud-upload text-success fs-5"></i>
+                    </div>
+                    <span class="fw-semibold">Azure Blob Storage</span>
+                </div>
+                <p class="text-muted small mb-3">Hosts product images and multimedia content.</p>
+                <a href="/Blob" class="btn btn-sm btn-outline-success">View Images</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="rounded-circle p-2 bg-warning bg-opacity-10 me-3">
+                        <i class="bi bi-stack text-warning fs-5"></i>
+                    </div>
+                    <span class="fw-semibold">Azure Queues</span>
+                </div>
+                <p class="text-muted small mb-3">Reliable message queuing for order processing.</p>
+                <a href="/Queue" class="btn btn-sm btn-outline-warning">View Queue</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="rounded-circle p-2 bg-info bg-opacity-10 me-3">
+                        <i class="bi bi-file-earmark-text text-info fs-5"></i>
+                    </div>
+                    <span class="fw-semibold">Azure Files</span>
+                </div>
+                <p class="text-muted small mb-3">Stores system log files in a cloud file share.</p>
+                <a href="/Files" class="btn btn-sm btn-outline-info">View Logs</a>
+            </div>
+        </div>
+    </div>
+</div>
